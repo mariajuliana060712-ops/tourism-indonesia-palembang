@@ -46,6 +46,57 @@ function escapeHtml(value) {
   })[character]);
 }
 
+function initBeranda() {
+  const picker = document.getElementById("pick");
+  const recommendation = document.getElementById("rek");
+  if (!picker || !recommendation) return;
+
+  const atmospheres = {
+    Budaya: [
+      "Tari Gending Sriwijaya, Palembang",
+      "Tarian penyambutan tamu dengan songket dan mahkota Aesan Gede.",
+      "budaya.html"
+    ],
+    Kota: [
+      "Jembatan Ampera, Palembang",
+      "Ikon kota di atas Sungai Musi; nikmati pempek di tepinya.",
+      "wisata.html"
+    ],
+    Danau: [
+      "Danau Ranau, OKU Selatan",
+      "Air biru jernih di kaki Gunung Seminung dengan pemandian air panas.",
+      "wisata.html"
+    ],
+    Menginap: [
+      "Ranau Lakeside Resort",
+      "Bangun dengan pemandangan danau langsung dari kamar.",
+      "hotel.html"
+    ]
+  };
+
+  Object.entries(atmospheres).forEach(([name, detail]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name;
+    button.setAttribute("aria-pressed", "false");
+
+    button.addEventListener("click", () => {
+      picker.querySelectorAll("button").forEach((item) => {
+        item.setAttribute("aria-pressed", "false");
+      });
+
+      button.setAttribute("aria-pressed", "true");
+      recommendation.innerHTML = `
+        <h2>${detail[0]}</h2>
+        <p>${detail[1]}</p>
+        <a class="btn" href="${detail[2]}">Lihat detail</a>
+      `;
+    });
+
+    picker.appendChild(button);
+  });
+}
+
 const budaya = [
   ["Songket Palembang", "Palembang", "Tradisi", "Kain tenun benang emas dan perak yang dipakai pada pernikahan dan upacara adat; motifnya menandai status pemakainya."],
   ["Tari Gending Sriwijaya", "Palembang", "Tarian", "Tarian penyambutan tamu agung dengan busana songket dan mahkota Aesan Gede, terinspirasi kejayaan Kerajaan Sriwijaya."],
@@ -179,10 +230,10 @@ function hitung() {
 
   const hotel = hotels.find(
     (item) => item.id === Number(hotelSelect.value)
-  );
+  ) || hotels[0];
   const nights = Math.max(1, Number(nightsInput.value) || 1);
   const guests = Math.max(1, Number(guestsInput.value) || 1);
-  const selectedTour = tours[Number(tourSelect.value)];
+  const selectedTour = tours[Number(tourSelect.value)] || tours[0];
 
   const roomCost = hotel.harga * nights;
   const tourCost = selectedTour[1] * guests;
@@ -247,7 +298,7 @@ function initPesan() {
   `).join("");
 
   const selectedHotel = new URLSearchParams(location.search).get("hotel");
-  if (selectedHotel) {
+  if (hotels.some((hotel) => String(hotel.id) === selectedHotel)) {
     hotelSelect.value = selectedHotel;
   }
 
@@ -281,6 +332,13 @@ function initPesan() {
 
     if (!dateInput.value) {
       errorElement.textContent = "Pilih tanggal check-in.";
+      dateInput.focus();
+      return;
+    }
+
+    if (dateInput.value < dateInput.min) {
+      errorElement.textContent =
+        "Tanggal check-in tidak boleh sebelum hari ini.";
       dateInput.focus();
       return;
     }

@@ -77,53 +77,7 @@
 
   <script src="script.js"></script>
   <script>
-    const suasana = {
-      Budaya: [
-        "Tari Gending Sriwijaya, Palembang",
-        "Tarian penyambutan tamu dengan songket dan mahkota Aesan Gede.",
-        "budaya.html"
-      ],
-      Kota: [
-        "Jembatan Ampera, Palembang",
-        "Ikon kota di atas Sungai Musi; nikmati pempek di tepinya.",
-        "wisata.html"
-      ],
-      Danau: [
-        "Danau Ranau, OKU Selatan",
-        "Air biru jernih di kaki Gunung Seminung dengan pemandian air panas.",
-        "wisata.html"
-      ],
-      Menginap: [
-        "Ranau Lakeside Resort",
-        "Bangun dengan pemandangan danau langsung dari kamar.",
-        "hotel.html"
-      ]
-    };
-
-    const picker = document.getElementById("pick");
-    const recommendation = document.getElementById("rek");
-
-    Object.entries(suasana).forEach(([name, detail]) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = name;
-      button.setAttribute("aria-pressed", "false");
-
-      button.addEventListener("click", () => {
-        picker.querySelectorAll("button").forEach((item) => {
-          item.setAttribute("aria-pressed", "false");
-        });
-
-        button.setAttribute("aria-pressed", "true");
-        recommendation.innerHTML = `
-          <h2>${detail[0]}</h2>
-          <p>${detail[1]}</p>
-          <a class="btn" href="${detail[2]}">Lihat detail</a>
-        `;
-      });
-
-      picker.appendChild(button);
-    });
+    initBeranda();
   </script>
 </body>
 </html>
