@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beranda | Indonesian Tourism</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">Indonesian Tourism</a>
+
+    <nav aria-label="Navigasi utama">
+      <a href="index.html" class="on" aria-current="page">Beranda</a>
+      <a href="budaya.html">Budaya</a>
+      <a href="wisata.html">Wisata</a>
+      <a href="hotel.html">Hotel</a>
+      <a href="pesan.html">Pesan</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="h2">
+      <h1>Dari Sungai Musi ke Danau Ranau.</h1>
+      <div>
+        <p>
+          Jelajahi Palembang dan Sumatera Selatan: kota Sriwijaya yang kaya
+          songket, lalu menepi ke danau vulkanik di kaki Gunung Seminung.
+        </p>
+        <a class="btn" href="pesan.html">Mulai pesan perjalanan</a>
+      </div>
+    </section>
+
+    <h2>Pilih suasana perjalananmu</h2>
+    <div
+      class="pick"
+      id="pick"
+      role="group"
+      aria-label="Pilih suasana"
+    ></div>
+    <div id="rek" aria-live="polite">
+      Pilih salah satu suasana di atas.
+    </div>
+
+    <section class="fakta" aria-label="Informasi singkat">
+      <div><b>Ibu kota</b>Palembang</div>
+      <div><b>Sungai Musi</b>membelah kota</div>
+      <div><b>Sriwijaya</b>kerajaan maritim</div>
+      <div><b>Ranau</b>danau vulkanik</div>
+    </section>
+
+    <section class="grid3" aria-label="Kategori wisata">
+      <a class="tile" href="budaya.html">
+        <h2>Budaya</h2>
+        <p>Tarian, upacara, dan tradisi.</p>
+      </a>
+      <a class="tile" href="wisata.html">
+        <h2>Wisata</h2>
+        <p>Palembang dan Danau Ranau.</p>
+      </a>
+      <a class="tile" href="hotel.html">
+        <h2>Hotel</h2>
+        <p>Fasilitas dan harga.</p>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    Indonesian Tourism &middot; Tugas Pemrograman Web 1 &middot;
+    Universitas Pamulang
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const suasana = {
+      Budaya: [
+        "Tari Gending Sriwijaya, Palembang",
+        "Tarian penyambutan tamu dengan songket dan mahkota Aesan Gede.",
+        "budaya.html"
+      ],
+      Kota: [
+        "Jembatan Ampera, Palembang",
+        "Ikon kota di atas Sungai Musi; nikmati pempek di tepinya.",
+        "wisata.html"
+      ],
+      Danau: [
+        "Danau Ranau, OKU Selatan",
+        "Air biru jernih di kaki Gunung Seminung dengan pemandian air panas.",
+        "wisata.html"
+      ],
+      Menginap: [
+        "Ranau Lakeside Resort",
+        "Bangun dengan pemandangan danau langsung dari kamar.",
+        "hotel.html"
+      ]
+    };
+
+    const picker = document.getElementById("pick");
+    const recommendation = document.getElementById("rek");
+
+    Object.entries(suasana).forEach(([name, detail]) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = name;
+      button.setAttribute("aria-pressed", "false");
+
+      button.addEventListener("click", () => {
+        picker.querySelectorAll("button").forEach((item) => {
+          item.setAttribute("aria-pressed", "false");
+        });
+
+        button.setAttribute("aria-pressed", "true");
+        recommendation.innerHTML = `
+          <h2>${detail[0]}</h2>
+          <p>${detail[1]}</p>
+          <a class="btn" href="${detail[2]}">Lihat detail</a>
+        `;
+      });
+
+      picker.appendChild(button);
+    });
+  </script>
+</body>
+</html>

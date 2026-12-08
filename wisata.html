@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wisata | Indonesian Tourism</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">Indonesian Tourism</a>
+    <nav aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="budaya.html">Budaya</a>
+      <a href="wisata.html" class="on" aria-current="page">Wisata</a>
+      <a href="hotel.html">Hotel</a>
+      <a href="pesan.html">Pesan</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Tempat Wisata Terbaik</h1>
+    <p class="lead">Pilih wilayah untuk menyaring daftar.</p>
+    <div class="filter" id="filter" role="group" aria-label="Saring wilayah wisata"></div>
+    <div class="list" id="wisata"></div>
+  </main>
+
+  <footer>
+    Indonesian Tourism &middot; Tugas Pemrograman Web 1 &middot; Universitas Pamulang
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    renderWisata();
+  </script>
+</body>
+</html>

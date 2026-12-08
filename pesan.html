@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pesan | Indonesian Tourism</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">Indonesian Tourism</a>
+    <nav aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="budaya.html">Budaya</a>
+      <a href="wisata.html">Wisata</a>
+      <a href="hotel.html">Hotel</a>
+      <a href="pesan.html" class="on" aria-current="page">Pesan</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Pesan Perjalanan</h1>
+    <p class="lead">Isi data, lihat total biaya, lalu konfirmasi.</p>
+
+    <div class="two">
+      <form id="f" novalidate>
+        <label for="nama">Nama lengkap
+          <input id="nama" name="nama" required>
+        </label>
+        <label for="email">Email
+          <input id="email" name="email" type="email" required>
+        </label>
+        <label for="selHotel">Hotel
+          <select id="selHotel" name="hotel"></select>
+        </label>
+        <label for="tgl">Tanggal check-in
+          <input id="tgl" name="tgl" type="date" required>
+        </label>
+        <label for="malam">Jumlah malam
+          <input id="malam" name="malam" type="number" min="1" value="2">
+        </label>
+        <label for="tamu">Jumlah tamu
+          <input id="tamu" name="tamu" type="number" min="1" value="2">
+        </label>
+        <label for="selTur">Paket tur (per orang)
+          <select id="selTur" name="tour"></select>
+        </label>
+        <p id="err" class="err" role="alert"></p>
+        <button class="btn" type="submit">Konfirmasi pesanan</button>
+      </form>
+
+      <aside class="sum">
+        <h2>Ringkasan biaya</h2>
+        <div id="ringkas"></div>
+      </aside>
+    </div>
+
+    <section id="struk" hidden aria-live="polite"></section>
+  </main>
+
+  <footer>
+    Indonesian Tourism &middot; Tugas Pemrograman Web 1 &middot; Universitas Pamulang
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    initPesan();
+  </script>
+</body>
+</html>
